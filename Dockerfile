@@ -22,4 +22,4 @@ ENV MARIADB_PASS=""
 ENV MARIADB_SERVER=""
 
 COPY db_backup.sh /hooks/pre-backup.sh
-COPY rotate_dumps.sh /usr/local/bin/rotate_dumps.sh
+COPY rotate_dumps.sh validate_dump.sh /usr/local/bin/
