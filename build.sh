@@ -1,1 +1,1 @@
-docker build -t ohf-backup:latest .
+docker build --network=host -t ohf-backup:latest .
