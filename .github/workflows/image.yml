@@ -39,9 +39,10 @@ jobs:
           platforms: linux/amd64
           push: ${{ startsWith(github.ref, 'refs/tags/v') }}
           provenance: false
+          # PR builds get a placeholder tag (ref_name like "3/merge" isn't a valid tag).
           tags: |
-            ghcr.io/leadzero/ohf-backup:${{ github.ref_name }}
-            ghcr.io/leadzero/ohf-backup:latest
+            ${{ startsWith(github.ref, 'refs/tags/v') && format('ghcr.io/leadzero/ohf-backup:{0}', github.ref_name) || 'ohf-backup:pr' }}
+            ${{ startsWith(github.ref, 'refs/tags/v') && 'ghcr.io/leadzero/ohf-backup:latest' || '' }}
 
       - name: Smoke test
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
